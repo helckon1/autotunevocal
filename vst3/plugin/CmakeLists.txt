@@ -1,0 +1,39 @@
+smtg_add_vst3plugin(tuneforge
+    source/factory.cpp
+    source/processor.cpp
+    source/processor.h
+    source/controller.cpp
+    source/controller.h
+    source/dsp.cpp
+    source/dsp.h
+    source/params.h
+    source/paramdefs.h
+    source/presets.h
+    source/stateio.h
+    source/ids.h
+    source/version.h
+)
+
+smtg_target_configure_version_file(tuneforge)
+
+target_include_directories(tuneforge
+    PRIVATE
+        "${VST3_SDK_PATH}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/source"
+)
+
+target_link_libraries(tuneforge
+    PRIVATE
+        sdk
+)
+
+target_compile_features(tuneforge PRIVATE cxx_std_17)
+
+if(MSVC)
+    target_compile_options(tuneforge PRIVATE /utf-8 /W3)
+    target_compile_definitions(tuneforge PRIVATE NOMINMAX)
+else()
+    target_compile_options(tuneforge PRIVATE -Wall -Wextra -Wno-unused-parameter)
+endif()
+
+set_target_properties(tuneforge PROPERTIES FOLDER "PlugIns")

@@ -1,0 +1,18 @@
+СТРУКТУРА ПАПКИ ДЛЯ GITHUB
+===========================
+
+Корень репозитория должен выглядеть так (пути точные, workflow ищет папку vst3):
+
+  .github/workflows/build-vst3.yml    ← сборка плагина (обязательно)
+  .github/workflows/deploy-pages.yml  ← веб-версия на Pages (необязательно)
+  .gitignore
+  INSTRUKCIYA.md                      ← с чего начать
+  README.md / GITHUB.md
+  index.html / package.json / package-lock.json / tsconfig.json / vite.config.ts
+  src/audio/*     src/components/*   src/App.tsx  ...   (веб-версия)
+  vst3/CMakeLists.txt
+  vst3/plugin/CMakeLists.txt
+  vst3/plugin/source/*.cpp, *.h       ← исходники плагина
+  vst3/test/verify.cpp, build.sh      ← проверки
+  vst3/build-windows.ps1, build-linux.sh
+  tools/gen-presets.py
